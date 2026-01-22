@@ -1,26 +1,144 @@
 @import "tailwindcss";
 
+/* ================= DESIGN TOKENS ================= */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-primary: #6fb98f;
+  --color-primary-soft: #2c7873;
+  --color-accent: #004445;
+
+  --color-bg: #f7f9f8;
+  --color-surface: #ffffff;
+
+  --color-text-main: #021c1e;
+  --color-text-muted: #004445;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ================= BASE ================= */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ================= UTILITIES ================= */
+@layer utilities {
+  /* BACKGROUND */
+  .bg-primary {
+    background-color: var(--color-primary);
+  }
+
+  .bg-primary-soft {
+    background-color: var(--color-primary-soft);
+  }
+
+  .bg-accent {
+    background-color: var(--color-accent);
+  }
+
+  /* TEXT */
+  .text-primary {
+    color: var(--color-primary);
+  }
+
+  .text-accent {
+    color: var(--color-accent);
+  }
+
+  .text-muted {
+    color: var(--color-text-muted);
+  }
+
+  /* BORDER */
+  .border-accent {
+    border-color: var(--color-accent);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ================= COMPONENTS ================= */
+@layer components {
+  .btn-primary {
+    position: relative;
+    background-color: var(--color-accent);
+    color: white;
+    padding: 0.9rem 2.2rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    overflow: hidden;
+  }
+
+  .btn-primary:active {
+    transform: scale(0.96);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  /* efek split */
+  .btn-primary::before,
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background-color: inherit;
+    transition: transform 0.5s ease;
+    z-index: 1;
+  }
+
+  .btn-primary::before {
+    left: 0;
+  }
+
+  .btn-primary::after {
+    right: 0;
+  }
+
+  .btn-primary.open::before {
+    transform: translateX(-100%);
+  }
+
+  .btn-primary.open::after {
+    transform: translateX(100%);
+  }
+
+  .btn-primary span {
+    position: relative;
+    z-index: 2;
+  }
+
+  .split-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+  }
+
+  .split-left,
+  .split-right {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background-color: var(--color-accent);
+    transition: transform 0.8s ease-in-out;
+  }
+
+  .split-left {
+    left: 0;
+    transform: translateX(-100%);
+  }
+
+  .split-right {
+    right: 0;
+    transform: translateX(100%);
+  }
+
+  .split-screen.open .split-left {
+    transform: translateX(0);
+  }
+
+  .split-screen.open .split-right {
+    transform: translateX(0);
+  }
 }
+
